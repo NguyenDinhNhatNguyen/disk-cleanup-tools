@@ -15,13 +15,15 @@ Go through steps 1 to 6 in order. It takes about 10 minutes.
 
 ## Bước 1: Chuẩn bị / Step 1: Get ready
 
-1. Để 2 file `.ps1` vào cùng một thư mục, ví dụ `D:\don-o-c`.
-2. Đóng các trình cài đặt đang mở, như Visual Studio Installer.
+1. Trên trang này, bấm nút xanh Code rồi chọn Download ZIP.
+2. Bấm chuột phải vào file ZIP vừa tải, chọn Extract All rồi giải nén vào một thư mục, ví dụ `D:\don-o-c`.
+3. Đóng các trình cài đặt đang mở, như Visual Studio Installer.
 
 EN:
 
-1. Put both `.ps1` files in one folder, for example `D:\don-o-c`.
-2. Close any installer that is open, such as Visual Studio Installer.
+1. On this page, click the green Code button, then Download ZIP.
+2. Right-click the downloaded ZIP, choose Extract All and extract it to a folder, for example `D:\don-o-c`.
+3. Close any installer that is open, such as Visual Studio Installer.
 
 ## Bước 2: Mở PowerShell trong thư mục đó / Step 2: Open PowerShell in that folder
 
