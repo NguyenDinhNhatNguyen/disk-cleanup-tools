@@ -1,195 +1,112 @@
-# 🧹 disk-cleanup-tools
+# disk-cleanup-tools
 
-Hai script PowerShell giúp giải phóng ổ C trên Windows. Không cần cài thêm gì.
-Two PowerShell scripts to free up drive C on Windows. Nothing to install.
+Hai script giúp dọn ổ C trên Windows. Không cần cài thêm gì.
+Two scripts to free up drive C on Windows. Nothing to install.
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white)
-
-**[Tiếng Việt](#tiếng-việt)** · **[English](#english)**
-
----
+[Tiếng Việt](#tiếng-việt) | [English](#english)
 
 ## Tiếng Việt
 
-### Có gì trong này
+### Hai script này làm gì
 
-| Script | Làm gì | Xóa kiểu gì |
-|---|---|---|
-| `clean-temp.ps1` | Dọn file tạm cũ hơn 3 ngày mà Windows và các trình cài đặt bỏ lại | Xóa hẳn, chỉ khi thêm `-Apply` |
-| `find-junk.ps1` | Liệt kê file lớn, file trùng, file tải dở, file rỗng, shortcut hỏng để bạn chọn | Đưa vào Thùng rác |
+- `clean-temp.ps1`: Xóa file tạm cũ hơn 3 ngày. Đây là file do Windows và các trình cài đặt bỏ lại.
+- `find-junk.ps1`: Liệt kê file lớn, file trùng, file tải dở, file rỗng và shortcut hỏng. Bạn chọn file nào thì file đó vào Thùng rác.
 
-### Chạy nhanh
+### Cách dùng
 
-Tải về: Bấm **Code** → **Download ZIP**, rồi giải nén. Mở thư mục vừa giải nén, bấm vào thanh địa chỉ, gõ `powershell` rồi nhấn Enter.
+1. Bấm nút **Code**, chọn **Download ZIP**, rồi giải nén.
+2. Mở thư mục vừa giải nén. Bấm vào thanh địa chỉ, gõ `powershell` rồi nhấn Enter.
+3. Xem trước file tạm. Lệnh này chưa xóa gì:
 
-```powershell
-# 1. Xem trước file tạm, chưa xóa gì
-powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1
+   ```
 
-# 2. Xóa file tạm
-powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
+   Dòng cuối cho biết dọn được bao nhiêu, ví dụ `Would delete: 8.61 GB`.
 
-# 3. Chọn file nên xóa
-powershell -ExecutionPolicy Bypass -File .\find-junk.ps1
-```
+4. Đóng các trình cài đặt đang mở, rồi xóa file tạm:
 
-> [!WARNING]
-> Lệnh có `-Apply` xóa hẳn, không qua Thùng rác. Hãy đóng các trình cài đặt trước khi chạy.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
+   ```
 
-### Hướng dẫn chi tiết
+   **Lưu ý:** Bước này xóa hẳn, không qua Thùng rác.
 
-<details>
-<summary><b>Bước 1. Xem dung lượng trống</b></summary>
+5. Tìm file nên xóa:
 
-Ghi lại con số này để so sánh lúc cuối:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\find-junk.ps1
+   ```
 
-```powershell
-"{0:N1} GB free" -f ((Get-PSDrive C).Free / 1GB)
-```
-</details>
+   Một bảng hiện ra. Giữ Ctrl để chọn nhiều file, bấm **OK** để bỏ vào Thùng rác, hoặc **Cancel** để thoát.
 
-<details>
-<summary><b>Bước 2. Dọn file tạm</b></summary>
+6. Dọn Thùng rác để ổ C trống thêm.
 
-Chạy lệnh xem trước. Mỗi dòng là một mục trong thư mục Temp, dòng cuối là tổng dung lượng dọn được:
-
-```text
- 1,328.4 MB  hqkg2zgw
- 6,926.4 MB  rmykpqvc
-Would delete: 8.61 GB
-```
-
-Nếu thấy ổn, chạy lại với `-Apply`. File đang được dùng sẽ được bỏ qua kèm một dòng `WARNING`.
-</details>
-
-<details>
-<summary><b>Bước 3. Chọn file nên xóa</b></summary>
-
-Script quét Downloads, Desktop, Documents, Videos, Pictures, Music rồi mở một bảng. Cột **Reason** cho biết vì sao file có mặt:
+### Cột Reason trong bảng
 
 | Reason | Nghĩa |
 |---|---|
-| `Large` | Từ 300 MB trở lên. Chỉ là file lớn, chưa chắc là rác |
-| `Duplicate of ...` | Bản trùng của file ghi sau chữ "of". Bản gốc không bị liệt kê |
-| `Partial download or dump` | File tải dở hoặc file ghi lỗi của phần mềm |
-| `Empty file` | Tài liệu, ảnh, video, file nén có dung lượng 0 byte |
-| `Broken shortcut` | Shortcut trên Desktop trỏ tới phần mềm đã gỡ |
-
-Giữ Ctrl để chọn nhiều dòng, bấm **OK** để bỏ vào Thùng rác, hoặc **Cancel** để thoát. Windows sẽ hỏi lại từng file.
-
-> [!TIP]
-> Lần đầu, hãy thử với một shortcut hỏng để quen cách làm.
-</details>
-
-<details>
-<summary><b>Bước 4. Dọn Thùng rác và kiểm tra</b></summary>
-
-Bấm chuột phải vào Thùng rác trên Desktop, chọn **Empty Recycle Bin**. Chạy lại lệnh ở bước 1 để xem đã trống thêm bao nhiêu.
-</details>
+| Large | File từ 300 MB trở lên. Chưa chắc là rác, hãy xem kỹ |
+| Duplicate of ... | Bản trùng của file ghi phía sau. Bản gốc không bị liệt kê |
+| Partial download or dump | File tải dở hoặc file ghi lỗi của phần mềm |
+| Empty file | File 0 byte |
+| Broken shortcut | Shortcut trỏ tới phần mềm đã gỡ |
 
 ### Lưu ý
 
 - Nếu Windows báo file quá lớn và sẽ bị xóa hẳn, hãy bấm **No** khi còn phân vân.
-- Script bỏ qua thư mục `.git` và file OneDrive chưa tải về máy.
-- Script không phát hiện được file hỏng nội dung, ví dụ video không mở được.
-- Nếu bảng không hiện ra, có thể bạn đang dùng PowerShell 7. Hãy gõ đúng lệnh `powershell`.
-
-### Vẫn đầy?
-
-- Chuyển file lớn còn cần sang ổ khác.
-- Xóa ảnh, video cũ của Zalo trong phần cài đặt của Zalo.
-- Gỡ phần mềm không dùng trong **Settings → Apps**.
-
----
+- Script không đụng tới thư mục `.git` và file OneDrive chưa tải về máy.
+- Nếu bảng không hiện ra, hãy gõ đúng lệnh `powershell` như trên.
 
 ## English
 
-### What's inside
+### What the scripts do
 
-| Script | What it does | How it deletes |
-|---|---|---|
-| `clean-temp.ps1` | Cleans temp files older than 3 days left by Windows and installers | Permanently, only with `-Apply` |
-| `find-junk.ps1` | Lists large, duplicate, partial, empty files and broken shortcuts for you to pick | Sends to the Recycle Bin |
+- `clean-temp.ps1`: Deletes temp files older than 3 days, left behind by Windows and installers.
+- `find-junk.ps1`: Lists large, duplicate, partial and empty files, and broken shortcuts. The files you pick go to the Recycle Bin.
 
-### Quick start
+### How to use
 
-Download: Click **Code** → **Download ZIP** and extract it. Open the extracted folder, click the address bar, type `powershell` and press Enter.
+1. Click **Code**, choose **Download ZIP**, then extract it.
+2. Open the extracted folder. Click the address bar, type `powershell` and press Enter.
+3. Preview the temp files. This deletes nothing:
 
-```powershell
-# 1. Preview temp files, deletes nothing
-powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1
+   ```
 
-# 2. Delete temp files
-powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
+   The last line shows how much you can free, for example `Would delete: 8.61 GB`.
 
-# 3. Pick files to delete
-powershell -ExecutionPolicy Bypass -File .\find-junk.ps1
-```
+4. Close any open installer, then delete the temp files:
 
-> [!WARNING]
-> `-Apply` deletes for good, not to the Recycle Bin. Close any installer before running it.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
+   ```
 
-### Step by step
+   **Note:** This deletes for good, not to the Recycle Bin.
 
-<details>
-<summary><b>Step 1. Check free space</b></summary>
+5. Find files worth deleting:
 
-Note this number to compare at the end:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\find-junk.ps1
+   ```
 
-```powershell
-"{0:N1} GB free" -f ((Get-PSDrive C).Free / 1GB)
-```
-</details>
+   A table opens. Hold Ctrl to pick several files, click **OK** to send them to the Recycle Bin, or **Cancel** to leave.
 
-<details>
-<summary><b>Step 2. Clean temp files</b></summary>
+6. Empty the Recycle Bin to free the space.
 
-Run the preview. Each line is one item in your Temp folder, the last line is the total you can free:
-
-```text
- 1,328.4 MB  hqkg2zgw
- 6,926.4 MB  rmykpqvc
-Would delete: 8.61 GB
-```
-
-If it looks fine, run again with `-Apply`. Files in use are skipped with a `WARNING` line.
-</details>
-
-<details>
-<summary><b>Step 3. Pick files to delete</b></summary>
-
-The script scans Downloads, Desktop, Documents, Videos, Pictures and Music, then opens a table. The **Reason** column says why a file is listed:
+### The Reason column
 
 | Reason | Meaning |
 |---|---|
-| `Large` | 300 MB or more. Big, not necessarily junk |
-| `Duplicate of ...` | A copy of the file named after "of". The original is never listed |
-| `Partial download or dump` | An unfinished download or a program's crash dump |
-| `Empty file` | A document, image, video or archive of 0 bytes |
-| `Broken shortcut` | A Desktop shortcut to a program that was removed |
-
-Hold Ctrl to select several rows, click **OK** to send them to the Recycle Bin, or **Cancel** to leave. Windows asks again for each file.
-
-> [!TIP]
-> The first time, try with a broken shortcut to get used to it.
-</details>
-
-<details>
-<summary><b>Step 4. Empty the Recycle Bin and check</b></summary>
-
-Right-click the Recycle Bin on the Desktop and choose **Empty Recycle Bin**. Run the step 1 command again to see how much you freed.
-</details>
+| Large | 300 MB or more. Not always junk, check first |
+| Duplicate of ... | A copy of the file named after it. The original is never listed |
+| Partial download or dump | An unfinished download or a program's crash dump |
+| Empty file | A 0-byte file |
+| Broken shortcut | A shortcut to a program that was removed |
 
 ### Notes
 
 - If Windows says a file is too big and will be deleted for good, click **No** when unsure.
-- The script skips `.git` folders and OneDrive files that are not downloaded.
-- It cannot spot files with damaged content, such as a video that will not play.
-- If no table opens, you may be in PowerShell 7. Use the `powershell` command exactly as shown.
-
-### Still full?
-
-- Move big files you still need to another drive.
-- Clear old Zalo photos and videos from Zalo's settings.
-- Uninstall programs you no longer use in **Settings → Apps**.
+- The scripts leave `.git` folders and OneDrive files that are not downloaded alone.
+- If no table opens, use the `powershell` command exactly as shown.
