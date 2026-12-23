@@ -9,7 +9,7 @@ Two scripts to free up drive C on Windows. Nothing to install.
 
 ### Hai script này làm gì
 
-- `clean-temp.ps1`: Xóa file tạm cũ hơn 3 ngày. Đây là file do Windows và các trình cài đặt bỏ lại.
+- `clean-temp.ps1`: Xóa file tạm cũ hơn 3 ngày, do Windows và các trình cài đặt bỏ lại. Script cũng xóa bộ nhớ đệm của Chrome khi Chrome đang tắt. Mật khẩu, bookmark và lịch sử không bị ảnh hưởng.
 - `find-junk.ps1`: Liệt kê file lớn, file trùng, file tải dở, file rỗng và shortcut hỏng. Bạn chọn file nào thì file đó vào Thùng rác.
 
 ### Cách dùng
@@ -24,7 +24,7 @@ Two scripts to free up drive C on Windows. Nothing to install.
 
    Dòng cuối cho biết dọn được bao nhiêu, ví dụ `Would delete: 8.61 GB`.
 
-4. Đóng các trình cài đặt đang mở, rồi xóa file tạm:
+4. Đóng Chrome và các trình cài đặt đang mở, rồi xóa file tạm:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
@@ -62,7 +62,7 @@ Two scripts to free up drive C on Windows. Nothing to install.
 
 ### What the scripts do
 
-- `clean-temp.ps1`: Deletes temp files older than 3 days, left behind by Windows and installers.
+- `clean-temp.ps1`: Deletes temp files older than 3 days, left behind by Windows and installers. It also clears Chrome's cache when Chrome is closed. Passwords, bookmarks and history are not touched.
 - `find-junk.ps1`: Lists large, duplicate, partial and empty files, and broken shortcuts. The files you pick go to the Recycle Bin.
 
 ### How to use
@@ -77,7 +77,7 @@ Two scripts to free up drive C on Windows. Nothing to install.
 
    The last line shows how much you can free, for example `Would delete: 8.61 GB`.
 
-4. Close any open installer, then delete the temp files:
+4. Close Chrome and any open installer, then delete the temp files:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\clean-temp.ps1 -Apply
